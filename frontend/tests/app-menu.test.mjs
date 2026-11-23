@@ -62,8 +62,8 @@ test('Documentation opens the Hicom Books docs on a page that has none of its ow
   documentation.onClick();
 
   assert.deepEqual(opened, [
-    'https://docs.books.hicomsystem.com/',
-    'https://docs.books.hicomsystem.com/sales-invoices',
+    'https://docs.hicomsystem.com/books/',
+    'https://docs.hicomsystem.com/books/transaksi/sales-invoices',
   ]);
 });
 

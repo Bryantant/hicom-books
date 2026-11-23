@@ -12,7 +12,7 @@ headers. Renaming them would make every upstream merge a large one.
 
 | File | Purpose |
 |---|---|
-| `frontend/src/utils/hicomBrand.ts` | Product name, docs base URL (`https://docs.books.hicomsystem.com/`), source URL, `getDocsUrl()` (drops the `books/` prefix, adds `id/` for Indonesian users) |
+| `frontend/src/utils/hicomBrand.ts` | Product name, docs base URL (`https://docs.hicomsystem.com/books/`, the public Hicom Books space, Indonesian), source URL, the page-to-group map and `getDocsUrl()` (drops the `books/` prefix and any `#anchor`, adds the group folder: `books/sales-invoices` opens `/books/transaksi/sales-invoices`) |
 | `frappe_books/hicom/branding.py` | `apply_branding()`: Website, System and Navbar Settings for the login, password, message and error pages, emails and the default app. Runs on install and on every migrate |
 | `frappe_books/hicom/guard.py` | `before_request`: everyone but Administrator is redirected from `/desk`, `/app`, `/apps`, `/attribution`, `/me`, `/update-profile` to `/books` |
 | `frappe_books/hicom/response.py` | `after_request`: removes the `<meta name="generator" content="frappe">` tag that the framework's `templates/base.html` hardcodes into the login, password, message and error pages |
