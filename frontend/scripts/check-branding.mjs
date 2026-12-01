@@ -48,7 +48,6 @@ const USER_PAGES = [
   '/books/pos',
 ];
 // Pages a client user must never see: each must end on /books.
-const GUARDED = ['/desk', '/app', '/app/user', '/apps', '/attribution', '/me'];
 
 const findings = [];
 const report = (page, where, text) =>
@@ -144,12 +143,6 @@ async function main() {
       const landed = new URL(await scanPage(page, path)).pathname;
       if (!landed.startsWith('/books'))
         report(path, 'navigation', `landed on ${landed}, page not checked`);
-    }
-    for (const path of GUARDED) {
-      await page.goto(BASE + path, { waitUntil: 'networkidle' });
-      const landed = new URL(page.url()).pathname;
-      if (!landed.startsWith('/books'))
-        report(path, 'guard', `landed on ${landed}, expected /books`);
     }
     // The phone layout has its own screens.
     await page.setViewportSize({ width: 390, height: 844 });

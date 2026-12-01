@@ -6,8 +6,7 @@ GNU Affero General Public License v3 like the original (see [license.txt](licens
 
 - **Modified by:** Hicom System, from 2026-11-20. Branch `hicom-16` holds the changes on top of upstream `version-16`.
 - **What changed:** the product name, logo and icons, the documentation links, a License & Source Code dialog,
-  site branding settings and a guard that keeps client users in `/books`. Every change is listed in
-  [BRANDING.md](BRANDING.md).
+  and site branding settings. Every change is listed in [BRANDING.md](BRANDING.md).
 - **Copyright:** the original copyright notices of Frappe Technologies Pvt. Ltd. and contributors are kept in
   every source file.
 

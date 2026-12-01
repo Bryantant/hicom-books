@@ -14,9 +14,8 @@ headers. Renaming them would make every upstream merge a large one.
 |---|---|
 | `frontend/src/utils/hicomBrand.ts` | Product name, docs base URL (`https://docs.hicomsystem.com/books/`, the public Hicom Books space, Indonesian), source URL, the page-to-group map and `getDocsUrl()` (drops the `books/` prefix and any `#anchor`, adds the group folder: `books/sales-invoices` opens `/books/transaksi/sales-invoices`) |
 | `frappe_books/hicom/branding.py` | `apply_branding()`: Website, System and Navbar Settings for the login, password, message and error pages, emails and the default app. Runs on install and on every migrate |
-| `frappe_books/hicom/guard.py` | `before_request`: everyone but Administrator is redirected from `/desk`, `/app`, `/apps`, `/attribution`, `/me`, `/update-profile` to `/books` |
 | `frappe_books/hicom/response.py` | `after_request`: removes the `<meta name="generator" content="frappe">` tag that the framework's `templates/base.html` hardcodes into the login, password, message and error pages |
-| `frappe_books/tests/test_hicom.py` | Tests for the three modules above |
+| `frappe_books/tests/test_hicom.py` | Tests for the two modules above |
 | `frontend/scripts/check-branding.mjs` | Leak scanner: visits every page a client user reaches and fails on the upstream name or logo |
 | `BRANDING.md`, top of `README.md` | This list, and the AGPL modification notice |
 
@@ -24,9 +23,9 @@ headers. Renaming them would make every upstream merge a large one.
 
 | File | Change |
 |---|---|
-| `frappe_books/hooks.py` | `app_title`, `app_publisher`, `app_description`, `app_email`; `apply_branding` in `after_install` and `after_migrate`; `before_request` guard; `after_request` meta tag removal |
+| `frappe_books/hooks.py` | `app_title`, `app_publisher`, `app_description`, `app_email`; `apply_branding` in `after_install` and `after_migrate`; `after_request` meta tag removal |
 | `frontend/index.html` | `<title>` and `apple-mobile-web-app-title`: Hicom Books |
-| `frontend/src/utils/appMenu.ts` | Help heading `Hicom Books <version>`, docs via `getDocsUrl`, "License & Source Code" dialog (`showLicense`), "Apps" item only for Administrator |
+| `frontend/src/utils/appMenu.ts` | Help heading `Hicom Books <version>`, docs via `getDocsUrl`, "License & Source Code" dialog (`showLicense`), "Apps" item only for Administrator (menu only: other users can still open `/desk` by URL) |
 | `frontend/src/components/SearchBar.vue` | Search title, docs via `getDocsUrl` |
 | `frontend/src/utils/getStartedConfig.ts` | Get Started docs links via `getDocsUrl` |
 | `frontend/src/web/WebApp.vue`, `src/mobile/search/MobileSearch.vue`, `src/components/ShortcutsHelper.vue`, `src/pages/Settings/useSettings.ts`, `reports/commonExporter.ts` | "Frappe Books" → "Hicom Books" in user-facing strings |

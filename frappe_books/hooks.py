@@ -47,9 +47,8 @@ after_install = [
 	"frappe_books.search.build_search_index",
 	"frappe_books.hicom.branding.apply_branding",
 ]
-# Hicom Books: branding on every migrate, and client users kept in /books.
+# Hicom Books: branding on every migrate.
 after_migrate = ["frappe_books.hicom.branding.apply_branding"]
-before_request = ["frappe_books.hicom.guard.redirect_to_books"]
 after_request = ["frappe_books.hicom.response.strip_generator_meta"]
 before_tests = [
 	"frappe_books.setup.before_tests",

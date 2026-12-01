@@ -1,42 +1,9 @@
-"""Hicom Books branding settings and the /books guard."""
-
-from types import SimpleNamespace
-from unittest.mock import patch
+"""Hicom Books branding settings and the generator meta tag removal."""
 
 import frappe
 from frappe.tests import IntegrationTestCase, UnitTestCase
-from werkzeug.exceptions import HTTPException
 
-from frappe_books.hicom import branding, guard, response
-
-
-class UnitTestGuardPaths(UnitTestCase):
-	def test_guarded_paths(self):
-		for path in (
-			"/desk",
-			"/desk/",
-			"/desk/sales-invoice",
-			"/app",
-			"/app/user",
-			"/apps",
-			"/attribution",
-			"/me",
-		):
-			with self.subTest(path=path):
-				self.assertTrue(guard.is_guarded_path(path))
-
-	def test_open_paths(self):
-		for path in (
-			"/books",
-			"/books/edit/SalesInvoice/x",
-			"/login",
-			"/api/method/ping",
-			"/printview",
-			"/media",
-			"/apple",
-		):
-			with self.subTest(path=path):
-				self.assertFalse(guard.is_guarded_path(path))
+from frappe_books.hicom import branding, response
 
 
 class UnitTestGeneratorMeta(UnitTestCase):
@@ -57,26 +24,6 @@ class UnitTestGeneratorMeta(UnitTestCase):
 		response.strip_generator_meta(json, None)
 		self.assertEqual(json.get_data(as_text=True), body)
 		response.strip_generator_meta(None, None)
-
-
-class IntegrationTestGuard(IntegrationTestCase):
-	def run_guard(self, user: str, path: str, method: str = "GET"):
-		request = SimpleNamespace(path=path, method=method)
-		with patch.object(frappe.local, "request", request, create=True), self.set_user(user):
-			guard.redirect_to_books()
-
-	def test_client_user_is_sent_to_books(self):
-		with self.assertRaises(HTTPException) as raised:
-			self.run_guard("Guest", "/desk")
-		response = raised.exception.response
-		self.assertEqual((response.status_code, response.headers["Location"]), (302, "/books"))
-
-	def test_administrator_keeps_the_desk(self):
-		self.run_guard("Administrator", "/desk")
-
-	def test_open_paths_and_posts_pass(self):
-		self.run_guard("Guest", "/books")
-		self.run_guard("Guest", "/desk", method="POST")
 
 
 class IntegrationTestBranding(IntegrationTestCase):

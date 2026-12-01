@@ -48,7 +48,7 @@ export function getAppMenuItems(openShortcuts?: () => void): DropdownOptions {
           icon: 'lucide-sun-moon',
           submenu: getThemeItems(),
         },
-        // Only Administrator may leave /books for the desk; everyone else is sent back.
+        // The Apps item (the framework's app switcher) is offered only to Administrator.
         ...(window.frappe?.boot?.user?.name === 'Administrator'
           ? [
               {
