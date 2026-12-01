@@ -38,6 +38,12 @@ headers. Renaming them would make every upstream merge a large one.
 | `frappe_books/locale/*.po`, `main.pot` | "Frappe Books" → "Hicom Books" |
 | `frontend/tests/app-menu.test.mjs`, `tests/ui/mobile-search.spec.ts`, `tests/ui/document-save-warnings.spec.ts` | Expected strings and docs URLs |
 
+## Hicom features
+
+| Feature | Files | Why |
+|---|---|---|
+| Typed invoice numbers (2026-12-01) | `frappe_books/series.py` (`typed_name`, `SeriesNamingMixin`), `books_number_series.json/.py` (check `typed_numbers`), `books_sales_invoice.json/.py` (`typed_number` "Invoice No", hidden `typed_series`), tests in `test_books_number_series.py` | Clients that write invoices from a pre-printed book (TM Retail) type each number. A series with Typed Numbers names the Sales Invoice from it, rejects an empty, used or URL-unsafe number and leaves its counter alone. The form asks for Invoice No once a preview has run (after the first edit) and hides it after the first save |
+
 ## Checks after every change or upstream merge
 
 ```bash

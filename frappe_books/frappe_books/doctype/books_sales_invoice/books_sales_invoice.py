@@ -84,6 +84,8 @@ class BooksSalesInvoice(PostingInvoiceController):
 		stock_not_transferred: DF.Float
 		taxes: DF.Table[BooksTaxSummary]
 		terms: DF.Text | None
+		typed_number: DF.Data | None
+		typed_series: DF.Check
 		total_discount: DF.Currency
 	# end: auto-generated types
 

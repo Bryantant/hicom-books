@@ -12,6 +12,7 @@
   "start",
   "pad_zeros",
   "reference_type",
+  "typed_numbers",
   "current"
  ],
  "fields": [
@@ -51,12 +52,19 @@
    "is_virtual": 1,
    "label": "Current",
    "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "Users type each document's number themselves, as from a pre-printed invoice book. Start and Digits are then not used.",
+   "fieldname": "typed_numbers",
+   "fieldtype": "Check",
+   "label": "Typed Numbers"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-10-30 12:00:00.000000",
+ "modified": "2026-12-01 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Frappe Books",
  "name": "Books Number Series",

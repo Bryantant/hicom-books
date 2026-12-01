@@ -9,6 +9,8 @@
  "field_order": [
   "default_section_break_1",
   "number_series",
+  "typed_number",
+  "typed_series",
   "party",
   "account",
   "date",
@@ -405,13 +407,31 @@
    "fieldname": "make_auto_stock_transfer",
    "fieldtype": "Check",
    "label": "Make Shipment On Submit"
+  },
+  {
+   "fieldname": "typed_number",
+   "fieldtype": "Data",
+   "label": "Invoice No",
+   "depends_on": "eval:doc.__islocal && doc.typed_series",
+   "mandatory_depends_on": "eval:doc.__islocal && doc.typed_series",
+   "no_copy": 1,
+   "description": "The number on the pre-printed invoice."
+  },
+  {
+   "default": "0",
+   "fieldname": "typed_series",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Typed Number Series",
+   "no_copy": 1,
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-11-07 18:00:00.000000",
+ "modified": "2026-12-01 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Frappe Books",
  "name": "Books Sales Invoice",

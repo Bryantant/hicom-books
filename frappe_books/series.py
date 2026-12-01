@@ -29,16 +29,57 @@ ITEM_SERIES_START = 1001
 ITEM_SERIES_DIGITS = 4
 
 
+# A series with typed numbers names the document from this field, which the user fills
+# from a pre-printed book; `typed_series` tells the form to ask for it.
+TYPED_NUMBER_FIELD = "typed_number"
+TYPED_SERIES_FIELD = "typed_series"
+
+
 class SeriesNamingMixin:
 	def autoname(self):
 		self.set_number_series()
 		series = frappe.get_doc("Books Number Series", self.number_series)
 		validate_series_type(series, self.doctype)
-		self.name = make_autoname(series.pattern)
+		if series.typed_numbers:
+			self.name = typed_name(self, series)
+		else:
+			self.name = make_autoname(series.pattern)
 
 	def set_number_series(self):
-		"""Number the document by the default series when none is chosen."""
+		"""Number the document by the default series when none is chosen, and say whether the user types the number."""
 		self.number_series = self.number_series or default_series(self.doctype)
+		if self.meta.has_field(TYPED_SERIES_FIELD):
+			typed = self.number_series and frappe.db.get_value(
+				"Books Number Series", self.number_series, "typed_numbers"
+			)
+			self.set(TYPED_SERIES_FIELD, int(bool(typed)))
+
+
+def supports_typed_numbers(doctype):
+	"""Only doctypes with a field for the typed number can take a series with typed numbers."""
+	return frappe.get_meta(doctype).has_field(TYPED_NUMBER_FIELD)
+
+
+def typed_name(doc, series):
+	"""The number the user typed, as the document's name: required, URL safe and not used before."""
+	label = _(doc.meta.get_label(TYPED_NUMBER_FIELD))
+	number = (doc.get(TYPED_NUMBER_FIELD) or "").strip()
+	if not number:
+		frappe.throw(
+			_("Type the {0}: number series {1} takes the numbers users type.").format(label, series.name),
+			frappe.MandatoryError,
+		)
+	if INVALID_PREFIX.search(number):
+		frappe.throw(
+			_("The following characters cannot be used {0} in the {1}.").format(INVALID_PREFIX_CHARACTERS, label)
+		)
+	if frappe.db.exists(doc.doctype, number):
+		frappe.throw(
+			# A ValidationError, not DuplicateEntryError, which /books reports under the unsaved document's name.
+			_("{0} {1} is already used.").format(label, number)
+		)
+	doc.set(TYPED_NUMBER_FIELD, number)
+	return number
 
 
 def validate_series_type(series, doctype):
